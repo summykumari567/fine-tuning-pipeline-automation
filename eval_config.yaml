@@ -1,0 +1,25 @@
+base_model: meta-llama/Llama-3.1-8B-Instruct
+adapter_path: runs/exp_001/dpo_adapter
+
+eval_dataset: data/curated/eval.jsonl
+output_report: runs/exp_001/eval_report.json
+
+metrics:
+  - perplexity
+  - win_rate
+  - task_accuracy
+
+judge:
+  enabled: true
+  model: gpt-4o-mini
+  num_samples: 100
+  baseline: base_model
+
+generation:
+  max_new_tokens: 512
+  temperature: 0.7
+  top_p: 0.9
+  do_sample: true
+
+mlflow_experiment: ft-pipeline
+mlflow_run_name: evaluation

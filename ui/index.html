@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Fine-Tuning Pipeline Automation</title>
+<style>
+  :root {
+    --bg: #0b0f1a; --card-bg: #0f1320; --text: #e6e8ef;
+    --muted: #9aa3b2; --accent: #a78bfa; --accent-2: #7c3aed;
+    --border: #2a2f44;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh;
+    background:
+      radial-gradient(1200px 600px at 20% -10%, #1a1535 0%, transparent 60%),
+      radial-gradient(800px 500px at 110% 110%, #1a2540 0%, transparent 60%),
+      var(--bg);
+    font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+    color: var(--text); display: grid; place-items: center; padding: 40px 20px;
+  }
+  .card {
+    width: 100%; max-width: 680px; background: var(--card-bg);
+    border: 1px solid var(--border); border-radius: 14px;
+    padding: 28px 32px 24px; box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+  .card-header {
+    display: flex; justify-content: space-between; align-items: center;
+    color: var(--muted); font-size: 14px; margin-bottom: 18px;
+  }
+  .stars { color: var(--accent); letter-spacing: 2px; }
+  .title { font-size: 28px; font-weight: 700; margin: 0 0 14px 0; }
+  .description { color: var(--muted); line-height: 1.7; font-size: 15px; margin-bottom: 22px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
+  .tag {
+    border: 1px solid var(--border); padding: 8px 14px; border-radius: 4px;
+    font-size: 12px; letter-spacing: 1.5px; transition: all 0.2s ease;
+  }
+  .tag:hover { border-color: var(--accent); color: var(--accent); }
+  .demand { display: flex; align-items: center; gap: 14px; font-size: 12px;
+            letter-spacing: 2px; color: var(--muted); }
+  .demand-bar { flex: 1; height: 4px; background: #1a1f33; border-radius: 2px; overflow: hidden; }
+  .demand-fill {
+    height: 100%; width: 96%;
+    background: linear-gradient(90deg, var(--accent-2), var(--accent));
+    border-radius: 2px; animation: fill 1.4s ease-out;
+  }
+  .demand-value { color: var(--accent); font-weight: 600; }
+  @keyframes fill { from { width: 0; } to { width: 96%; } }
+</style>
+</head>
+<body>
+  <article class="card">
+    <header class="card-header">
+      <span>#007</span>
+      <span class="stars">★ ★ ★ ★</span>
+    </header>
+    <h2 class="title">Fine-Tuning Pipeline Automation</h2>
+    <p class="description">
+      End-to-end platform for dataset curation, preference learning (DPO/RLHF),
+      LoRA training, evaluation, and deployment of domain-specific LLMs with
+      experiment tracking.
+    </p>
+    <div class="tags">
+      <span class="tag">AXOLOTL</span>
+      <span class="tag">MLFLOW</span>
+      <span class="tag">HUGGINGFACE</span>
+      <span class="tag">PEFT</span>
+    </div>
+    <div class="demand">
+      <span>DEMAND</span>
+      <div class="demand-bar"><div class="demand-fill"></div></div>
+      <span class="demand-value">96%</span>
+    </div>
+  </article>
+</body>
+</html>
